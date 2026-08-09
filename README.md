@@ -17,13 +17,30 @@ Feed it a video file and a JSON list of scenes, get back `Movie.clean.mkv`.
 ]
 ```
 
-`start` and `finish` are **milliseconds**. `id` and `isPending` are optional; `end` is
-accepted as an alias for `finish`.
+`start` and `finish` are **milliseconds**. Lists come from
+[getskipit.com](https://getskipit.com) — see [Five-minute start](#five-minute-start) — and
+can be pasted straight into the app rather than saved to a file.
 
-The list can come from a file **or be pasted straight in**. Press **Paste** on the segment
-card and the dialog validates as you type, reporting how many segments and categories it
-understood before you commit. A leading byte-order mark and surrounding whitespace are
-tolerated, since both survive a copy-paste out of most Windows editors and shells.
+---
+
+## Five-minute start
+
+1. Download a [release](https://github.com/THEGAMECHANGER416/PrepFlix/releases), unzip it,
+   run `PrepFlix.exe`.
+2. Sign in to **[getskipit.com/dashboard](https://getskipit.com/dashboard)** and open your
+   show or movie.
+3. Take the id from the URL — `getskipit.com/tvshow/1396/1/1` → id `1396`, season `1`,
+   episode `1` — and open the list in a new tab:
+
+   ```
+   https://getskipit.com/api/timestamps/episode/1396?seasonNumber=1&episodeNumber=1
+   ```
+
+4. Copy all of it.
+5. In PrepFlix: drop in your video, press **Paste**, paste, **Use this list**.
+6. Press **Clean up**. You get `Movie.clean.mkv` beside the original, about a minute later.
+
+Details on each step below.
 
 ---
 
@@ -63,18 +80,35 @@ See [`docs/segments.example.json`](docs/segments.example.json).
 
 ### Where to get one
 
-**Not documented yet.** PrepFlix does not produce these lists; it consumes them. Any source
-works as long as it emits the shape above — a filtering service's export, a script of your
-own, or timestamps you noted by hand while watching.
+Lists come from [getskipit.com](https://getskipit.com), which needs a free account.
 
-If you are writing them by hand, the padding option gives you slack: a default of 0.5s means
-your timestamps only need to be roughly right, not frame-accurate.
+1. Sign in at **[getskipit.com/dashboard](https://getskipit.com/dashboard)**.
+2. Open the show or movie you want.
+3. Take the **id** out of the page URL. In `getskipit.com/tvshow/1396/1/1` the id is `1396`,
+   then season `1`, episode `1`.
+4. Open this in a new tab, swapping in your own id, season and episode:
 
-> Contributions welcome here. If you have a reliable way to source or generate these lists,
-> open an issue or a PR and this section can describe it properly.
+   ```
+   https://getskipit.com/api/timestamps/episode/1396?seasonNumber=1&episodeNumber=1
+   ```
 
-Real scene lists are gitignored (`*.segments.json`, plus `media/`, `segments/` and `lists/`)
-so personal timings for actual films never end up in a public repo by accident.
+5. Select all the JSON and copy it.
+6. In PrepFlix, press **Paste** on the segment card, paste, and click **Use this list**.
+
+Stay signed in — the URL returns `401 Unauthorized` in a browser without your session.
+
+**If that URL shape does not fit** (a movie rather than an episode, or the site changes),
+get it from the network traffic instead: open the title's page, press `F12`, go to
+**Network → Fetch/XHR**, reload, click the `timestamps` request, and copy its **Response**.
+
+Paste the response exactly as it comes — it is already the array PrepFlix expects.
+
+Two smaller notes: the default 0.5s padding means the timings only need to be roughly right,
+not frame-accurate; and real scene lists are gitignored (`*.segments.json`, plus `media/`,
+`segments/` and `lists/`) so timings for actual films never reach a public repo by accident.
+
+> Please check getskipit.com's terms before redistributing lists you pull from it. Using
+> them yourself is one thing; republishing their data is another.
 
 ---
 
