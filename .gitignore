@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Bundled ffmpeg binaries, copied in by build.ps1
+vendor/
+
+# PyInstaller output and packaged archives
+build/
+dist/
+
+# Test scratch
+tests/_tmp/
+
+# Personal media and scene lists must never reach a public repo.
+# Video and subtitle files, anywhere in the tree.
+*.mkv
+*.mp4
+*.m4v
+*.avi
+*.mov
+*.webm
+*.ts
+*.m2ts
+*.srt
+*.ass
+*.ssa
+*.vtt
+
+# Scratch folders for working on real films.
+/media/
+/segments/
+/lists/
+
+# Scene lists for actual films. The documented sample and any templates are
+# kept deliberately, since they contain no real timings.
+*.segments.json
+!docs/segments.example.json
+
+# Editors
+.vscode/
+.idea/
+*.swp
+.DS_Store
